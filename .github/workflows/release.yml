@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
+      - name: Install dependencies and bundle frontend
+        run: |
+          npm ci
+          npm run bundle
+
+      - name: Run Rust tests
+        run: cargo test --manifest-path src-tauri/Cargo.toml
+
+      - name: Build Browser BAI (Windows x64)
+        run: npx tauri build
+
+      - name: Create GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $installer = Get-ChildItem "src-tauri/target/release/bundle/nsis/*-setup.exe" | Select-Object -First 1
+          if (-not $installer) { throw "NSIS installer not found" }
+          $portable = "Browser-BAI-$tag-x64-portable.exe"
+          Copy-Item "src-tauri/target/release/rust-browser.exe" $portable
+          gh release create $tag `
+            "$($installer.FullName)#Browser BAI $tag Installer (x64)" `
+            "$portable#Browser BAI $tag Portable (x64)" `
+            --title "Browser BAI $tag" `
+            --generate-notes
