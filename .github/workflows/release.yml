@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -36,18 +37,31 @@ jobs:
       - name: Build Browser BAI (Windows x64)
         run: npx tauri build
 
-      - name: Create GitHub Release
+      - name: Publish GitHub Release (Installer + Portable)
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $tag = "${{ github.ref_name }}"
-          $installer = Get-ChildItem "src-tauri/target/release/bundle/nsis/*-setup.exe" | Select-Object -First 1
-          if (-not $installer) { throw "NSIS installer not found" }
+          if (-not $tag.StartsWith("v")) { $tag = "v0.1.0" }
+          $srcInstaller = Get-ChildItem "src-tauri/target/release/bundle/nsis/*-setup.exe" | Select-Object -First 1
+          if (-not $srcInstaller) { throw "NSIS installer not found" }
+          $installer = "Browser-BAI-$tag-x64-setup.exe"
           $portable = "Browser-BAI-$tag-x64-portable.exe"
+          Copy-Item $srcInstaller.FullName $installer
           Copy-Item "src-tauri/target/release/rust-browser.exe" $portable
-          gh release create $tag `
-            "$($installer.FullName)#Browser BAI $tag Installer (x64)" `
-            "$portable#Browser BAI $tag Portable (x64)" `
-            --title "Browser BAI $tag" `
-            --generate-notes
+          $releaseExists = $false
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) { $releaseExists = $true }
+          if ($releaseExists) {
+            gh release upload $tag `
+              "$installer#Browser BAI $tag Installer (Windows x64)" `
+              "$portable#Browser BAI $tag Portable (Windows x64)" `
+              --clobber
+          } else {
+            gh release create $tag `
+              "$installer#Browser BAI $tag Installer (Windows x64)" `
+              "$portable#Browser BAI $tag Portable (Windows x64)" `
+              --title "Browser BAI $tag" `
+              --generate-notes
+          }
