@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<title>History</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-panel="history">
+<div class="panel-page">
+  <div class="panel-head">
+    <h2>History</h2>
+    <input id="histSearch" type="text" placeholder="Search history...">
+    <button id="histImportChromeBtn">Import from Chrome</button>
+    <button id="histClearBtn">Clear all</button>
+  </div>
+  <div id="histList" class="panel-list"></div>
+</div>
+<div id="statusbar" class="hidden"></div>
+<script type="module" src="bundle.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<title>Browser BAI</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-panel="browser">
+<div id="app">
+  <div id="tabstrip">
+    <div id="tabs"></div>
+    <button id="newTabBtn" title="New tab (Ctrl+T)">+</button>
+    <div id="tabDropIndicator" class="hidden"></div>
+  </div>
+  <div id="navbar">
+    <button id="backBtn" title="Back">&#8592;</button>
+    <button id="fwdBtn" title="Forward">&#8594;</button>
+    <button id="reloadBtn" title="Reload (F5)">&#8635;</button>
+    <button id="homeBtn" title="Home">&#8962;</button>
+    <input id="address" type="text" spellcheck="false" placeholder="Search with Google or enter address">
+    <button id="starBtn" title="Bookmark this page">&#9734;</button>
+    <span class="sep"></span>
+    <button id="zoomOutBtn" title="Zoom out">&minus;</button>
+    <span id="zoomVal">100%</span>
+    <button id="zoomInBtn" title="Zoom in">+</button>
+    <button id="zoomResetBtn" title="Reset zoom">&#8634;</button>
+    <button id="findBtn" class="wide" title="Find in page (Ctrl+F)">Find</button>
+    <button id="incognitoBtn" class="wide" title="New incognito window">Incognito</button>
+    <button id="menuBtn" title="Menu">&#8942;</button>
+  </div>
+  <div id="bookmarks"></div>
+  <div id="findbar" class="hidden">
+    <input id="findInput" type="text" placeholder="Find in page...">
+    <button id="findPrevBtn" title="Previous match">&#8593;</button>
+    <button id="findNextBtn" title="Next match">&#8595;</button>
+    <button id="findCloseBtn">&times;</button>
+  </div>
+</div>
+
+<div id="statusbar" class="hidden"></div>
+<script type="module" src="bundle.js"></script>
+</body>
+</html>

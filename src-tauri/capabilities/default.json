@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permissions for all Browser BAI windows",
+  "windows": ["main", "win-*", "incognito-*", "panel-*", "suggest-*"],
+  "permissions": ["core:default"]
+}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<title>Downloads</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-panel="downloads">
+<div class="panel-page">
+  <div class="panel-head">
+    <h2>Downloads</h2>
+    <button id="dlClearBtn">Clear list</button>
+  </div>
+  <div id="dlList" class="panel-list"></div>
+</div>
+<div id="statusbar" class="hidden"></div>
+<script type="module" src="bundle.js"></script>
+</body>
+</html>

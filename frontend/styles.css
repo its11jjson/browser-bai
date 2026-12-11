@@ -1,0 +1,187 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
+  background: #1e1f22;
+  color: #e8e6e3;
+  user-select: none;
+}
+.hidden { display: none !important; }
+
+/* ---- browser chrome ---- */
+#app { display: flex; flex-direction: column; height: 106px; }
+
+#tabstrip {
+  position: relative;
+  display: flex; align-items: flex-end; gap: 2px;
+  height: 36px; padding: 4px 6px 0; background: #17181a;
+}
+#tabstrip.drag-over {
+  background: #1f2735;
+  box-shadow: inset 0 -2px 0 #6e9df3;
+}
+#tabDropIndicator {
+  position: absolute; top: 4px; bottom: 0; width: 3px;
+  border-radius: 2px; background: #6e9df3;
+  box-shadow: 0 0 8px rgba(110, 157, 243, 0.9);
+  pointer-events: none; z-index: 20;
+}
+#tabs { display: flex; gap: 2px; max-width: calc(100% - 34px); min-width: 0; overflow-x: auto; scrollbar-width: none; }
+#tabs::-webkit-scrollbar { display: none; }
+.tab {
+  display: flex; align-items: center; gap: 6px;
+  max-width: 220px; min-width: 90px; height: 30px; flex-shrink: 0;
+  padding: 0 8px; border-radius: 8px 8px 0 0;
+  background: #26272b; color: #b6b3ae; cursor: pointer;
+  font-size: 12px;
+}
+.tab.active { background: #1e1f22; color: #fff; }
+.tab.dragging { opacity: 0.55; background: #32343a; }
+.tab.dragging-out { opacity: 0.28; outline: 1px dashed #6e9df3; }
+body.tab-dragging, body.tab-dragging * { cursor: grabbing !important; }
+.tab .title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tab .close { border: none; background: none; color: inherit; cursor: pointer; font-size: 13px; line-height: 1; padding: 2px; border-radius: 4px; }
+.tab .close:hover { background: rgba(255,255,255,.15); }
+#newTabBtn {
+  width: 28px; height: 28px; margin-bottom: 1px; flex: none;
+  border: none; border-radius: 6px; background: none; color: #b6b3ae;
+  font-size: 17px; cursor: pointer;
+}
+#newTabBtn:hover { background: rgba(255,255,255,.1); }
+
+#navbar {
+  display: flex; align-items: center; gap: 3px;
+  height: 42px; padding: 0 8px; background: #1e1f22;
+}
+#navbar button {
+  border: none; background: none; color: #c9c6c1;
+  width: 30px; height: 30px; border-radius: 6px;
+  font-size: 14px; cursor: pointer; flex: none;
+}
+#navbar button:hover { background: rgba(255,255,255,.1); }
+#navbar button.wide { width: auto; padding: 0 8px; font-size: 12px; }
+#address {
+  flex: 1; height: 30px; margin: 0 6px;
+  border: 1px solid #3c3d41; border-radius: 15px;
+  background: #2b2c30; color: #e8e6e3;
+  padding: 0 14px; font-size: 13px; outline: none;
+}
+#address:focus { border-color: #6e9df3; }
+.sep { width: 1px; height: 20px; background: #3c3d41; margin: 0 4px; }
+#zoomVal { min-width: 38px; text-align: center; color: #b6b3ae; font-size: 12px; }
+
+#bookmarks {
+  display: flex; align-items: center; gap: 2px;
+  height: 28px; padding: 0 8px; background: #232427;
+  overflow-x: auto; scrollbar-width: none;
+}
+#bookmarks::-webkit-scrollbar { display: none; }
+.bm {
+  display: inline-flex; align-items: center; gap: 4px;
+  max-width: 160px; padding: 3px 8px; border-radius: 5px;
+  color: #c9c6c1; font-size: 12px; cursor: pointer; white-space: nowrap;
+}
+.bm:hover { background: rgba(255,255,255,.1); }
+.bm .x { color: #8a8781; font-size: 11px; }
+.bm .x:hover { color: #ff8080; }
+
+/* find strip: inline row inside the top bar (replaces the bookmark row
+   while open, so it never sits under the child tab webviews) */
+#findbar {
+  position: absolute; top: 78px; left: 0; right: 0; z-index: 30;
+  display: flex; gap: 4px; align-items: center;
+  padding: 0 8px; height: 28px;
+  background: #2b2c30; border-top: 1px solid #3c3d41;
+}
+#findbar input { flex: 1; height: 22px; border: 1px solid #3c3d41; border-radius: 5px; background: #1e1f22; color: #e8e6e3; padding: 0 8px; outline: none; }
+#findbar button { border: none; background: #3c3d41; color: #e8e6e3; border-radius: 5px; height: 22px; min-width: 26px; cursor: pointer; font-size: 12px; }
+#findbar button:hover { background: #4a4b50; }
+
+/* toast: on panel pages it sticks to the bottom; in the browser window it has
+   to stay inside the visible top-bar strip (below y = 106 it would be covered
+   by the child tab webviews) */
+#statusbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+  padding: 5px 14px; background: #2b6cb0; color: #fff; font-size: 12px;
+}
+body[data-panel="browser"] #statusbar {
+  position: absolute; top: 78px; bottom: auto;
+}
+/* bookmark bar hidden and Find closed: the chrome shrinks to 78px and the
+   child webviews cover y >= 78, so the toast strip moves to the top of the
+   visible chrome instead of disappearing behind them */
+body[data-panel="browser"].chrome-compact #statusbar {
+  top: 0;
+}
+
+/* floating address bar suggestions popup window (overlaps content cleanly) */
+body[data-panel="suggestions"] {
+  background: #2b2c30;
+  border: 1px solid #3c3d41;
+  height: 100%;
+  overflow: hidden;
+}
+#sugList { padding: 4px; }
+.sug-item {
+  display: flex; align-items: center; gap: 8px;
+  height: 34px; padding: 0 10px; border-radius: 6px; cursor: pointer;
+  font-size: 13px; color: #e8e6e3;
+}
+.sug-item:hover, .sug-item.selected { background: #3a3c42; }
+.sug-item .ico { width: 16px; text-align: center; color: #9a978f; flex: none; font-size: 12px; }
+.sug-item.bookmark .ico { color: #e8c35a; }
+.sug-item .title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sug-item .url { color: #8a8781; font-size: 11px; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- panel pages ---- */
+.panel-page { padding: 18px; height: 100%; overflow-y: auto; user-select: text; }
+.panel-page h2 { font-size: 18px; margin-bottom: 12px; }
+.panel-page h3 { font-size: 14px; margin: 14px 0 8px; color: #b6b3ae; }
+.panel-page section { background: #26272b; border: 1px solid #333438; border-radius: 8px; padding: 14px; margin-bottom: 14px; }
+.panel-page input[type="text"], .panel-page input[type="password"], .panel-page select {
+  width: 100%; height: 32px; margin: 6px 0;
+  border: 1px solid #3c3d41; border-radius: 6px;
+  background: #1e1f22; color: #e8e6e3; padding: 0 10px; outline: none;
+}
+.panel-page label { display: block; margin: 10px 0 2px; color: #b6b3ae; font-size: 12px; }
+
+/* downloads panel rows */
+.dl-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px; background: #26272b;
+  border-bottom: 1px solid #333438;
+}
+.dl-item .t { flex: 1; min-width: 0; }
+.dl-item .t .n { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dl-item .t .u { display: block; color: #8a8781; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dl-item .s { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: #3c3d41; color: #b6b3ae; flex: none; }
+.dl-item .s.completed { color: #7ec97e; }
+.dl-item .s.failed { color: #ff8080; }
+.dl-item .d { color: #8a8781; font-size: 11px; flex: none; }
+.dl-item button { padding: 4px 10px; margin: 0; font-size: 12px; flex: none; }
+.panel-page button {
+  border: 1px solid #3c3d41; background: #2b2c30; color: #e8e6e3;
+  border-radius: 6px; padding: 7px 14px; margin: 4px 6px 4px 0; cursor: pointer; font-size: 13px;
+}
+.panel-page button:hover { background: #34353a; }
+.panel-page .hint { color: #9a978f; font-size: 12px; line-height: 1.5; margin: 6px 0; }
+.panel-page code { background: #1a1b1d; padding: 1px 5px; border-radius: 4px; }
+.panel-head { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+.panel-head h2 { flex: none; margin: 0; }
+.panel-head input { flex: 1; }
+.panel-list { border: 1px solid #333438; border-radius: 8px; overflow: hidden; }
+.panel-list.small { max-height: 180px; overflow-y: auto; }
+.hist-item, .bm-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px; background: #26272b; cursor: pointer;
+  border-bottom: 1px solid #333438;
+}
+.hist-item:hover, .bm-item:hover { background: #2e2f34; }
+.hist-item .t { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hist-item .u, .bm-item .u { color: #8a8781; font-size: 11px; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hist-item .d { color: #8a8781; font-size: 11px; }
+.row { display: flex; gap: 6px; }
+.row input { flex: 1; }
+#accountStatus { margin: 8px 0; color: #9a978f; }
+#accountStatus.signed { color: #7ec97e; }

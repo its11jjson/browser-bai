@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<title>Settings</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-panel="settings">
+<div class="panel-page">
+  <h2>Settings</h2>
+
+  <section>
+    <h3>Browsing</h3>
+    <label for="searchEngine">Default search engine</label>
+    <select id="searchEngine">
+      <option value="google">Google</option>
+      <option value="duckduckgo">DuckDuckGo</option>
+      <option value="bing">Bing</option>
+      <option value="brave">Brave</option>
+    </select>
+    <label for="homepage">Homepage URL</label>
+    <input id="homepage" type="text" placeholder="https://www.google.com">
+    <button id="saveBrowsing">Save browsing preferences</button>
+  </section>
+
+  <section>
+    <h3>Google account</h3>
+    <p class="hint">Create an OAuth client (Desktop app type) in Google Cloud Console and add
+      <code>http://localhost:8919/callback</code> as an authorized redirect URI, then paste the client ID below.</p>
+    <input id="clientId" type="text" placeholder="Google OAuth client ID (...apps.googleusercontent.com)">
+    <input id="clientSecret" type="password" placeholder="Client secret (optional — desktop apps usually don't need one)">
+    <button id="saveClientId">Save client ID</button>
+    <button id="saveClientSecret">Save client secret</button>
+    <div id="accountStatus">Not signed in</div>
+    <button id="signinBtn">Sign in with Google</button>
+    <button id="signoutBtn" class="hidden">Sign out</button>
+  </section>
+
+  <section>
+    <h3>Backup &amp; sync</h3>
+    <button id="pushBtn">Back up bookmarks &amp; history to Google Drive</button>
+    <button id="pullBtn">Restore from Google Drive</button>
+    <div id="backupStatus" class="hint"></div>
+  </section>
+
+  <section>
+    <h3>Site controls</h3>
+    <div class="row">
+      <input id="blockHost" type="text" placeholder="example.com">
+      <button id="blockAdd">Block site</button>
+    </div>
+    <div id="blockList" class="panel-list small"></div>
+  </section>
+
+  <section>
+    <h3>Data</h3>
+    <label for="chromeProfile">Import history from Google Chrome</label>
+    <div class="row">
+      <select id="chromeProfile"></select>
+      <button id="importChromeHistoryBtn">Import Chrome history</button>
+    </div>
+    <div id="importStatus" class="hint"></div>
+    <button id="clearHistoryBtn">Clear browsing history</button>
+  </section>
+</div>
+<div id="statusbar" class="hidden"></div>
+<script type="module" src="bundle.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self';">
+<title>New Tab</title>
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: #1e1f22;
+    color: #e8e6e3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+  }
+  .wrap {
+    text-align: center;
+    max-width: 520px;
+    padding: 24px;
+  }
+  .logo {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 14px;
+    display: block;
+    filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #e8e6e3;
+    letter-spacing: 0.3px;
+    margin-bottom: 6px;
+  }
+  .sub {
+    font-size: 13px;
+    color: #8a8781;
+    margin-bottom: 24px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+    gap: 8px 18px;
+    text-align: left;
+    background: #26272b;
+    border: 1px solid #333438;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 12px;
+    color: #b6b3ae;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  kbd {
+    font-family: inherit;
+    font-size: 11px;
+    color: #e8e6e3;
+    background: #1a1b1d;
+    border: 1px solid #3c3d41;
+    border-radius: 4px;
+    padding: 2px 6px;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <img class="logo" src="logo.png" alt="Browser BAI">
+    <h1>Browser BAI</h1>
+    <p class="sub">Start typing in the address bar above to search or open a site</p>
+    <div class="grid">
+      <div class="row"><span>Address bar</span><kbd>Ctrl+L</kbd></div>
+      <div class="row"><span>New tab</span><kbd>Ctrl+T</kbd></div>
+      <div class="row"><span>Close tab</span><kbd>Ctrl+W</kbd></div>
+      <div class="row"><span>Find in page</span><kbd>Ctrl+F</kbd></div>
+      <div class="row"><span>History</span><kbd>Ctrl+H</kbd></div>
+      <div class="row"><span>Downloads</span><kbd>Ctrl+J</kbd></div>
+      <div class="row"><span>Incognito</span><kbd>Ctrl+Shift+N</kbd></div>
+      <div class="row"><span>Bookmarks bar</span><kbd>Ctrl+Shift+B</kbd></div>
+    </div>
+  </div>
+</body>
+</html>
